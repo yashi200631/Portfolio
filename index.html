@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashi Jain — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10131F;
+    --panel: #171B2C;
+    --panel-2: #1D2236;
+    --line: #2A2F45;
+    --text: #ECE9E1;
+    --text-dim: #A7ABC0;
+    --amber: #F2A93B;
+    --teal: #4FD1AE;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --sidebar-w: 230px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style: none; }
+
+  ::selection{ background: var(--amber); color: #10131F; }
+
+  :focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+
+  .wrap{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    position: fixed;
+    top:0; left:0; bottom:0;
+    width: var(--sidebar-w);
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 36px 0;
+    z-index: 100;
+  }
+  .sidebar .brand{
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 0 28px 28px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .sidebar .brand span{ color: var(--amber); }
+  .sidebar nav{ flex:1; padding-top: 8px; }
+  .sidebar nav a{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    padding: 11px 28px;
+    border-left: 3px solid transparent;
+    transition: color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .sidebar nav a:hover{ color: var(--text); background: var(--panel-2); }
+  .sidebar nav a.active{
+    color: var(--amber);
+    border-left-color: var(--amber);
+    background: var(--panel-2);
+  }
+  .sidebar .side-foot{
+    padding: 20px 28px 0;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  /* mobile top bar */
+  .topbar{
+    display:none;
+    position: sticky; top:0; z-index: 100;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar .brand{ font-family: var(--font-display); font-weight: 700; font-size:1.1rem; }
+  .topbar .brand span{ color: var(--amber); }
+  .topbar button{
+    background: none; border: 1px solid var(--line); color: var(--text);
+    font-family: var(--font-mono); font-size: 0.8rem;
+    padding: 8px 14px; border-radius: 4px; cursor: pointer;
+  }
+  .mobile-nav{
+    display: none;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-nav.open{ display: block; }
+  .mobile-nav a{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---------- Main content ---------- */
+  main{ margin-left: var(--sidebar-w); }
+
+  section{ padding: 90px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+
+  .eyebrow-mark{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+
+  /* Hero */
+  #home{ padding-top: 120px; min-height: 92vh; display:flex; align-items:center; }
+  #home .wrap{ width: 100%; }
+  .hero-tag{
+    font-family: var(--font-mono);
+    color: var(--amber);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+  .hero-tag::before{ content: "> "; color: var(--text-dim); }
+  h1.hero-title{
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.12;
+    max-width: 14ch;
+    margin-bottom: 22px;
+  }
+  .hero-sub{
+    color: var(--text-dim);
+    font-size: 1.08rem;
+    max-width: 52ch;
+    margin-bottom: 36px;
+  }
+  .hero-actions{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    padding: 13px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease;
+    display: inline-block;
+  }
+  .btn-primary{ background: var(--amber); color: #10131F; border: 1px solid var(--amber); font-weight: 500; }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{ background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn-ghost:hover{ border-color: var(--text-dim); transform: translateY(-2px); }
+
+  .hero-meta{
+    display: flex; gap: 28px; flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+  .hero-meta a:hover{ color: var(--teal); }
+
+  /* About */
+  .about-grid{ display: grid; grid-template-columns: 1fr; gap: 28px; }
+  h2{ font-size: 1.7rem; margin-bottom: 22px; }
+  .lede{ font-size: 1.05rem; color: var(--text); max-width: 62ch; margin-bottom: 16px; }
+  .lede + .lede{ color: var(--text-dim); }
+
+  .facts{
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .fact{ background: var(--panel); padding: 20px; }
+  .fact .num{ font-family: var(--font-display); font-size: 1.6rem; color: var(--amber); }
+  .fact .label{ font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-dim); margin-top: 4px; }
+
+  /* Skills */
+  .skill-groups{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .skill-group h3{
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .pill-row{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill{
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text-dim);
+    background: var(--panel);
+  }
+
+  /* Projects */
+  .project-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .project-card:last-child{ margin-bottom: 0; }
+  .project-card h3{ font-size: 1.15rem; margin-bottom: 10px; }
+  .project-card p{ color: var(--text-dim); font-size: 0.96rem; max-width: 58ch; }
+  .project-tags{ margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--amber);
+    border: 1px solid rgba(242,169,59,0.35);
+    padding: 4px 9px;
+    border-radius: 3px;
+  }
+
+  /* Achievements */
+  .ach-list{ display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .ach-item{
+    background: var(--panel);
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .ach-item h3{ font-size: 1.02rem; }
+  .ach-item .ach-desc{ color: var(--text-dim); font-size: 0.92rem; margin-top: 4px; max-width: 48ch; }
+  .ach-item .ach-year{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--teal); white-space: nowrap; }
+
+  /* Experience / timeline */
+  .timeline{ position: relative; padding-left: 26px; }
+  .timeline::before{
+    content:"";
+    position: absolute; left: 5px; top: 6px; bottom: 6px;
+    width: 1px; background: var(--line);
+  }
+  .tl-item{ position: relative; margin-bottom: 36px; }
+  .tl-item:last-child{ margin-bottom: 0; }
+  .tl-item::before{
+    content:"";
+    position: absolute; left: -26px; top: 6px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--amber);
+  }
+  .tl-item .tl-period{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin-bottom: 6px; }
+  .tl-item h3{ font-size: 1.05rem; margin-bottom: 8px; }
+  .tl-item ul{ color: var(--text-dim); font-size: 0.93rem; }
+  .tl-item ul li{ margin-bottom: 5px; padding-left: 16px; position: relative; }
+  .tl-item ul li::before{ content:"—"; position: absolute; left:0; color: var(--line); }
+
+  /* Education */
+  .edu-item{ padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .edu-item:last-child{ border-bottom: none; }
+  .edu-row{ display:flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .edu-item h3{ font-size: 1rem; }
+  .edu-item .edu-sub{ color: var(--text-dim); font-size: 0.9rem; margin-top: 4px; }
+  .edu-item .edu-year{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; }
+
+  /* Contact */
+  #contact{ padding-bottom: 120px; }
+  .contact-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 40px;
+  }
+  .contact-card p{ color: var(--text-dim); max-width: 50ch; margin-bottom: 26px; }
+  .contact-links{ display: flex; flex-direction: column; gap: 12px; }
+  .contact-links a{
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text);
+    transition: color .15s ease;
+  }
+  .contact-links a:hover{ color: var(--amber); }
+  .contact-links .k{ color: var(--text-dim); width: 90px; display:inline-block; flex-shrink:0; }
+
+  footer{
+    padding: 28px 0 40px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 860px){
+    .skill-groups{ grid-template-columns: 1fr; }
+    .facts{ grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 760px){
+    .sidebar{ display: none; }
+    .topbar{ display: flex; }
+    main{ margin-left: 0; }
+    .wrap{ padding: 0 22px; }
+    section{ padding: 60px 0; }
+    #home{ padding-top: 60px; min-height: auto; }
+    .facts{ grid-template-columns: 1fr; }
+    .ach-item{ flex-direction: column; }
+    .contact-card{ padding: 26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Desktop sidebar -->
+  <aside class="sidebar">
+    <div class="brand">YASHI<span>.</span>JAIN</div>
+    <nav id="side-nav">
+      <a href="#home" class="active">home</a>
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#achievements">achievements</a>
+      <a href="#experience">experience</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="side-foot">Jabalpur, India<br>B.Tech CS · RGPV</div>
+  </aside>
+
+  <!-- Mobile top bar -->
+  <div class="topbar">
+    <div class="brand">YASHI<span>.</span>JAIN</div>
+    <button id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">menu</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#home">home</a>
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#achievements">achievements</a>
+    <a href="#experience">experience</a>
+    <a href="#education">education</a>
+    <a href="#contact">contact</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="home">
+      <div class="wrap">
+        <div class="hero-tag">first year, computer science</div>
+        <h1 class="hero-title">I build small things and learn how they work.</h1>
+        <p class="hero-sub">CS student at Gyan Ganga Institute of Technology and Sciences, teaching myself
+          web development and DSA one project at a time — with a side interest in UI/UX design
+          and a habit of pitching ideas at hackathons.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <a href="mailto:yashijain3110@gmail.com">yashijain3110@gmail.com</a>
+          <a href="tel:+917470564873">+91 74705 64873</a>
+          <span>Jabalpur, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrap">
+        <div class="eyebrow-mark">01 · about</div>
+        <h2>Still early, already building.</h2>
+        <div class="about-grid">
+          <p class="lede">I'm a first-year Computer Science student at Gyan Ganga Institute of
+            Technology and Sciences (RGPV). Most of what I know about web development, Git, and
+            data structures & algorithms, I've picked up outside the classroom — through
+            self-study, small projects, and figuring things out on Leetcode and GitHub.</p>
+          <p class="lede">Alongside coding, I tutor middle-schoolers in English, Math, and Science,
+            which turned out to be the thing that actually sharpened my communication and
+            presentation skills. I've also started exploring UI/UX design in Figma and Framer,
+            and competed in two national-level hackathons and an idea-pitching competition,
+            because building for a deadline teaches you things a syllabus doesn't.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="num">2029</div><div class="label">expected graduation</div></div>
+          <div class="fact"><div class="num">2×</div><div class="label">SIH hackathons</div></div>
+          <div class="fact"><div class="num">2024</div><div class="label">tutoring since</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="eyebrow-mark">02 · skills</div>
+        <h2>What I work with.</h2>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>languages & tools</h3>
+            <div class="pill-row">
+              <span class="pill">C++</span>
+              <span class="pill">Python</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>design</h3>
+            <div class="pill-row">
+              <span class="pill">Figma</span>
+              <span class="pill">Framer</span>
+              <span class="pill">UI/UX Design</span>
+              <span class="pill">Graphic Design</span>
+              <span class="pill">Video Editing</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>version control & workflow</h3>
+            <div class="pill-row">
+              <span class="pill">Git</span>
+              <span class="pill">GitHub</span>
+              <span class="pill">VS Code</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>soft skills</h3>
+            <div class="pill-row">
+              <span class="pill">Communication</span>
+              <span class="pill">Public Speaking</span>
+              <span class="pill">Presentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="eyebrow-mark">03 · projects</div>
+        <h2>Things I've built.</h2>
+
+        <div class="project-card">
+          <h3>Entertainment Content Review</h3>
+          <p>A website that ranks movies and series and gives viewers a short, honest review to
+            help them decide what to watch next.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3>To-Do List</h3>
+          <p>A simple, no-friction website for noting down the important tasks of the day and
+            keeping track of what's done.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements">
+      <div class="wrap">
+        <div class="eyebrow-mark">04 · achievements</div>
+        <h2>Competitions & hackathons.</h2>
+        <div class="ach-list">
+          <div class="ach-item">
+            <div>
+              <h3>Smart India Hackathon (SIH) 2026</h3>
+              <div class="ach-desc">Participant in India's national-level hackathon, building a
+                solution against the clock as part of a team.</div>
+            </div>
+            <div class="ach-year">2026</div>
+          </div>
+          <div class="ach-item">
+            <div>
+              <h3>Smart India Hackathon (SIH) 2025</h3>
+              <div class="ach-desc">Participant in India's national-level hackathon, gaining early
+                experience in rapid prototyping and teamwork under pressure.</div>
+            </div>
+            <div class="ach-year">2025</div>
+          </div>
+          <div class="ach-item">
+            <div>
+              <h3>Eureka</h3>
+              <div class="ach-desc">Participated in Eureka, an idea-pitching competition, presenting
+                and defending an original concept to a panel.</div>
+            </div>
+            <div class="ach-year">Idea pitch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="eyebrow-mark">05 · experience</div>
+        <h2>Where I've put in the hours.</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-period">Jan 2025 — Present</div>
+            <h3>Aspiring Web Developer & Programmer, Self-Learning</h3>
+            <ul>
+              <li>Practicing Python and C++ with a focus on Data Structures & Algorithms</li>
+              <li>Using Git and GitHub for version control on personal projects</li>
+              <li>Solving problems on Leetcode and exploring open-source contributions</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-period">Jan 2024 — Present</div>
+            <h3>Personal Tutor, Self-Employed</h3>
+            <ul>
+              <li>Tutoring middle-school students in English (speaking & writing), Math, and Science</li>
+              <li>Built stronger communication and presentation skills through regular teaching</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="wrap">
+        <div class="eyebrow-mark">06 · education</div>
+        <h2>Education.</h2>
+
+        <div class="edu-item">
+          <div class="edu-row">
+            <h3>B.Tech, Computer Science</h3>
+            <span class="edu-year">2025 — 2029</span>
+          </div>
+          <div class="edu-sub">Gyan Ganga Institute of Technology and Sciences (RGPV)</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-row">
+            <h3>Class XII — MP Board</h3>
+            <span class="edu-year">2023 — 2024</span>
+          </div>
+          <div class="edu-sub">Saraswati Higher Secondary School · 75.2%</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-row">
+            <h3>Class X — CBSE</h3>
+            <span class="edu-year">2021 — 2022</span>
+          </div>
+          <div class="edu-sub">Ashoka Hall Senior Secondary School · 77.6%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="eyebrow-mark">07 · contact</div>
+        <h2>Let's talk.</h2>
+        <div class="contact-card">
+          <p>Open to internships, collaborations, and hackathon teams. The fastest way to reach
+            me is email.</p>
+          <div class="contact-links">
+            <a href="mailto:yashijain3110@gmail.com"><span class="k">email</span> yashijain3110@gmail.com</a>
+            <a href="tel:+917470564873"><span class="k">phone</span> +91 74705 64873</a>
+            <a href="#"><span class="k">linkedin</span> add your LinkedIn URL</a>
+            <a href="#"><span class="k">github</span> add your GitHub URL</a>
+            <a href="#"><span class="k">leetcode</span> add your LeetCode URL</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">© 2026 Yashi Jain · built with HTML, CSS & JS</div>
+    </footer>
+  </main>
+
+<script>
+  // Mobile nav toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    menuBtn.textContent = isOpen ? 'close' : 'menu';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'menu';
+    });
+  });
+
+  // Active section highlight in sidebar
+  const sections = document.querySelectorAll('section[id]');
+  const sideLinks = document.querySelectorAll('#side-nav a');
+  const setActive = () => {
+    let currentId = sections[0].id;
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    sections.forEach(sec => {
+      if (sec.offsetTop <= scrollPos) currentId = sec.id;
+    });
+    sideLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+</body>
+</html>
